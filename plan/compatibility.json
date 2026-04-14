@@ -1,0 +1,78 @@
+{
+  "required": {
+    "react-native": {
+      "range": "0.81.x",
+      "exact": false
+    },
+    "react": {
+      "range": "^19.0.0",
+      "exact": false
+    }
+  },
+  "optional": {
+    "@react-navigation/native": ">=6.0.0",
+    "@react-navigation/native-stack": ">=6.0.0",
+    "@react-navigation/bottom-tabs": ">=6.0.0",
+    "heroui-native": ">=1.0.0-alpha.9",
+    "@react-native-firebase/app": ">=21.0.0",
+    "@react-native-firebase/messaging": ">=21.0.0",
+    "@notifee/react-native": ">=7.0.0",
+    "@sentry/react-native": ">=5.0.0",
+    "@tanstack/react-query": ">=5.0.0",
+    "axios": ">=1.0.0",
+    "axios-retry": ">=3.0.0",
+    "i18next": ">=23.0.0",
+    "react-i18next": ">=13.0.0",
+    "react-hook-form": ">=7.0.0",
+    "@gorhom/bottom-sheet": {
+      "range": "5.2.8",
+      "exact": true
+    },
+    "react-native-biometrics": ">=3.0.0",
+    "react-native-device-info": ">=10.0.0",
+    "react-native-gesture-handler": {
+      "range": "2.28.0",
+      "exact": true
+    },
+    "react-native-keychain": ">=9.0.0",
+    "react-native-mmkv": ">=3.0.2",
+    "react-native-permissions": ">=3.0.0",
+    "react-native-reanimated": {
+      "range": "4.1.1",
+      "exact": true
+    },
+    "react-native-safe-area-context": {
+      "range": "5.6.0",
+      "exact": true
+    },
+    "react-native-screens": ">=4.19.0",
+    "react-native-svg": {
+      "range": "15.12.1",
+      "exact": true
+    },
+    "react-native-svg-transformer": ">=1.0.0",
+    "react-native-worklets": {
+      "range": "0.5.1",
+      "exact": true
+    },
+    "tailwind-merge": {
+      "range": "3.4.0",
+      "exact": true
+    },
+    "tailwind-variants": {
+      "range": "3.2.2",
+      "exact": true
+    },
+    "zod": ">=3.0.0",
+    "zustand": ">=4.0.0"
+  },
+  "notes": {
+    "react-native-mmkv": "Requires New Architecture for v3+. Use v2.x only if Legacy Architecture is unavoidable.",
+    "@react-native-firebase/app": "Requires iOS 15+ due to Firebase iOS SDK v12; uses use_frameworks! on iOS.",
+    "heroui-native": "HeroUI Native is currently alpha; keep versions pinned and follow HeroUI quick start peer dependency versions.",
+    "react-native-screens": "RN 0.81 requires react-native-screens >= 4.19.0 for Fabric. This overrides HeroUI quick start pin.",
+    "@gorhom/bottom-sheet": "Must be smoke-tested with Reanimated v4 on RN 0.81.",
+    "react-native-biometrics": "No explicit RN 0.81 compatibility matrix; smoke-test on iOS 15.1+ and Android 9+.",
+    "@react-native-firebase/app": "No explicit RN 0.81 matrix; verify build and runtime on iOS 15.1+."
+  }
+}
