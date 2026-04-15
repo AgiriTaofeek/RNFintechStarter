@@ -1,4 +1,4 @@
 import './global.css';
-import { AppRoot } from './src/app';
+import { AppRoot } from '@/app';
 
 export default AppRoot;

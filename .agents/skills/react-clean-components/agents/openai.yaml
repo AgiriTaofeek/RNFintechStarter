@@ -1,0 +1,4 @@
+interface:
+  display_name: "React Clean Components"
+  short_description: "Enforce clean React component patterns from official docs"
+  default_prompt: "Review and improve React components using official react.dev best practices."

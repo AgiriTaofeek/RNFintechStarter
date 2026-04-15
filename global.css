@@ -3,3 +3,52 @@
 
 @import 'heroui-native/styles';
 @source './node_modules/heroui-native/lib';
+
+/* -------------------------------------------------------------------------- */
+/* HeroUI Native Starter Extensions                                            */
+/* -------------------------------------------------------------------------- */
+/* Uniwind/CSS theming layer: semantic tokens are declared here per variant. */
+/* Colors/Theming: add semantic tokens with light/dark values. */
+@layer theme {
+  @variant light {
+    --brand: oklch(0.61 0.18 254);
+    --brand-foreground: oklch(0.99 0 0);
+    --info: oklch(0.67 0.14 230);
+    --info-foreground: oklch(0.99 0 0);
+  }
+
+  @variant dark {
+    --brand: oklch(0.72 0.17 254);
+    --brand-foreground: oklch(0.19 0 0);
+    --info: oklch(0.74 0.1 230);
+    --info-foreground: oklch(0.16 0 0);
+  }
+
+  /*
+  Optional custom themes:
+  - If you enable these, also enable `extraThemes` in `metro.config.js`.
+  - Every custom theme should define the same variables.
+
+  @variant ocean-light {
+    --brand: oklch(0.7 0.14 220);
+    --brand-foreground: oklch(0.99 0 0);
+    --info: oklch(0.64 0.12 215);
+    --info-foreground: oklch(0.99 0 0);
+  }
+
+  @variant ocean-dark {
+    --brand: oklch(0.76 0.12 220);
+    --brand-foreground: oklch(0.16 0 0);
+    --info: oklch(0.71 0.1 215);
+    --info-foreground: oklch(0.16 0 0);
+  }
+  */
+}
+
+/* Make custom semantic colors available in className utilities. */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+}

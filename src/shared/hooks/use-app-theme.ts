@@ -1,7 +1,5 @@
-import { useColorScheme } from 'react-native';
-import type { AppTheme } from '../types/app-theme';
+import { useAppThemeController } from '@/app/theme';
 
-export function useAppTheme(): AppTheme {
-  const colorScheme = useColorScheme();
-  return colorScheme === 'dark' ? 'dark' : 'light';
+export function useAppTheme() {
+  return useAppThemeController();
 }

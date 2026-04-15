@@ -63,3 +63,49 @@ This is a living log of the setup path taken so far. I’ll keep updating it as 
    Confirmed the restructure is healthy with:
    `pnpm exec tsc --noEmit`
    `pnpm run lint`
+
+15. Added HeroUI Native handbook-ready starter wiring:
+   - Provider: centralized `heroUiConfig` with documented text, toast, and animation toggles.
+   - Portal: optional named portal hosts + named portal usage examples.
+   - Colors/Theming: semantic tokens and theme mapping in `global.css`, plus theme helpers in `src/shared/theme`.
+   - Styling/Composition: reusable `AppButton` wrapper using `tailwind-variants` + compound `Button.Label`.
+   - Animation: global disable-all toggle and feedback-ready button wrapper path.
+   Validation after setup:
+   `pnpm exec tsc --noEmit`
+   `pnpm run lint`
+
+16. Added React Navigation starter setup (official docs aligned):
+   Installed:
+   `@react-navigation/native`
+   `@react-navigation/native-stack`
+   `@react-navigation/bottom-tabs`
+   Implemented typed navigation with:
+   - Root stack (`main-tabs`, `settings`)
+   - Bottom tabs (`home`, `dashboard`, `notifications`)
+   Added optional commented snippets for:
+   - modal presentation
+   - auth-flow pattern
+   - deep-linking config
+   Added Android manifest config:
+   `android:enableOnBackInvokedCallback="false"`
+   Validation after setup:
+   `pnpm exec tsc --noEmit`
+   `pnpm run lint`
+
+17. Added Android troubleshooting playbook after real build blockers:
+   Fixed an invalid `AndroidManifest.xml` parse issue, then resolved emulator storage failure (`INSTALL_FAILED_INSUFFICIENT_STORAGE`) and re-ran Android successfully.
+
+## Android Command Quick Reference
+
+Use these when Android builds fail unexpectedly.
+
+| Command | What it does | When to use it |
+| --- | --- | --- |
+| `pnpm run android` | Builds, installs, and launches the debug app on the active emulator/device. | Normal Android run flow. |
+| `cd android && ./gradlew :app:processDebugMainManifest --stacktrace` | Isolates manifest processing and prints full stacktrace for XML/merge errors. | `processDebugMainManifest` fails. |
+| `adb devices` | Lists all connected Android devices/emulators and their IDs (for example `emulator-5554`). | Before targeting a specific device with `adb -s ...`. |
+| `adb -s emulator-5554 shell df -h /data` | Shows storage usage on the emulator data partition. | Install fails due to space/storage errors. |
+| `adb -s emulator-5554 uninstall com.rnfintechstarter` | Uninstalls this app package from the emulator to free space and clear app state. | Reinstall fails, app is corrupted, or storage is low. |
+| `adb -s emulator-5554 shell pm trim-caches 1G` | Asks Android package manager to trim package caches to recover storage. | Emulator is nearly full. |
+
+Replace `emulator-5554` with your device ID from `adb devices` if yours is different.
